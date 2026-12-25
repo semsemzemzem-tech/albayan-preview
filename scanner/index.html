@@ -213,11 +213,73 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
   <!-- قبل الافتتاح -->
   <div class="secHead"><h2>قبل الافتتاح</h2><button class="link">كل الأوامر</button></div>
-  <div class="list" id="preList"></div>
+  <div class="list" id="preList">
+  <button class="item" data-s="0">
+    <span class="rank num">١</span>
+    <span class="nm"><b>أوراسكوم كونستراكشن</b><span>ORAS</span></span>
+    <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"><path d="M1 17l7-4 6 3 8-7 7 2 6-6 8 3"/></svg>
+    <span class="px"><b class="num">٣٢٧.٣</b><span class="up num">+١.٨٪</span></span>
+  </button>
+  <button class="item" data-s="1">
+    <span class="rank num">٢</span>
+    <span class="nm"><b>طلعت مصطفى</b><span>TMGH</span></span>
+    <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"><path d="M1 17l7-4 6 3 8-7 7 2 6-6 8 3"/></svg>
+    <span class="px"><b class="num">٨٢.٧٠</b><span class="up num">+٠.٤٪</span></span>
+  </button>
+  <button class="item" data-s="2">
+    <span class="rank num">٣</span>
+    <span class="nm"><b>البنك التجاري الدولي</b><span>COMI</span></span>
+    <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"><path d="M1 5l7 4 6-3 8 7 7-2 6 6 8-3"/></svg>
+    <span class="px"><b class="num">٨١.٢٥</b><span class="down num">−٠.٣٪</span></span>
+  </button>
+  <button class="item" data-s="3">
+    <span class="rank num">٤</span>
+    <span class="nm"><b>السويدي إلكتريك</b><span>SWDY</span></span>
+    <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"><path d="M1 17l7-4 6 3 8-7 7 2 6-6 8 3"/></svg>
+    <span class="px"><b class="num">٧١.٤٠</b><span class="up num">+٠.٩٪</span></span>
+  </button>
+  <button class="item" data-s="4">
+    <span class="rank num">٥</span>
+    <span class="nm"><b>المصرية للاتصالات</b><span>ETEL</span></span>
+    <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"><path d="M1 17l7-4 6 3 8-7 7 2 6-6 8 3"/></svg>
+    <span class="px"><b class="num">٤٤.١٠</b><span class="up num">+٠.٢٪</span></span>
+  </button>
+  </div>
 
   <!-- أعلى ١٠ بقيمة التداول -->
   <div class="secHead"><h2>أعلى ١٠ بقيمة التداول</h2><span>مليون جنيه</span></div>
-  <div class="tbl" id="topList"></div>
+  <div class="tbl" id="topList">
+  <div class="tr">
+    <span class="rank num">١</span>
+    <span class="t1">أوراسكوم كونستراكشن<small>ORAS</small></span>
+    <span class="mbar"><i style="width:100%"></i></span>
+    <span class="t2 num">٣٢٧.٣</span>
+  </div>
+  <div class="tr">
+    <span class="rank num">٢</span>
+    <span class="t1">البنك التجاري الدولي<small>COMI</small></span>
+    <span class="mbar"><i style="width:66%"></i></span>
+    <span class="t2 num">٢١٦.٥</span>
+  </div>
+  <div class="tr">
+    <span class="rank num">٣</span>
+    <span class="t1">طلعت مصطفى<small>TMGH</small></span>
+    <span class="mbar"><i style="width:48%"></i></span>
+    <span class="t2 num">١٥٥.٩</span>
+  </div>
+  <div class="tr">
+    <span class="rank num">٤</span>
+    <span class="t1">ليفت سلاب مصر<small>CRST</small></span>
+    <span class="mbar"><i style="width:43%"></i></span>
+    <span class="t2 num">١٤٠.٥</span>
+  </div>
+  <div class="tr">
+    <span class="rank num">٥</span>
+    <span class="t1">مصر الجديدة للإسكان<small>HELI</small></span>
+    <span class="mbar"><i style="width:25%"></i></span>
+    <span class="t2 num">٨١</span>
+  </div>
+  </div>
 
   <p class="note">الأرقام لآخر جلسة مكتملة · المصدر EGX · التصميم ده معاينة</p>
 </div>
@@ -256,32 +318,10 @@ const pre = [
   {n:'SWDY', ar:'السويدي إلكتريك', px:'71.40', ch:'+0.9%', dir:'up'},
   {n:'ETEL', ar:'المصرية للاتصالات', px:'44.10', ch:'+0.2%', dir:'up'}
 ];
-const top = [
-  {n:'ORAS', ar:'أوراسكوم كونستراكشن', v:'327.3', b:100},
-  {n:'COMI', ar:'البنك التجاري الدولي', v:'216.5', b:66},
-  {n:'TMGH', ar:'طلعت مصطفى', v:'155.9', b:48},
-  {n:'CRST', ar:'ليفت سلاب مصر', v:'140.5', b:43},
-  {n:'HELI', ar:'مصر الجديدة للإسكان', v:'81', b:25}
-];
 
-const spark = (up) => `<svg class="spark" viewBox="0 0 44 22" fill="none" stroke="${up?'#22c55e':'#f43f5e'}" stroke-width="1.8" stroke-linecap="round">
   <path d="${up?'M1 17l7-4 6 3 8-7 7 2 6-6 8 3':'M1 5l7 4 6-3 8 7 7-2 6 6 8-3'}"/></svg>`;
 
-document.getElementById('preList').innerHTML = pre.map((s,i)=>`
-  <button class="item" data-s="${i}">
-    <span class="rank num">${ar(i+1)}</span>
-    <span class="nm"><b>${s.ar}</b><span>${s.n}</span></span>
-    ${spark(s.dir==='up')}
-    <span class="px"><b class="num">${ar(s.px)}</b><span class="${s.dir} num">${ar(s.ch)}</span></span>
-  </button>`).join('');
 
-document.getElementById('topList').innerHTML = top.map((s,i)=>`
-  <div class="tr">
-    <span class="rank num">${ar(i+1)}</span>
-    <span class="t1">${s.ar}<small>${s.n}</small></span>
-    <span class="mbar"><i style="width:${s.b}%"></i></span>
-    <span class="t2 num">${ar(s.v)}</span>
-  </div>`).join('');
 
 const bg = document.getElementById('bg'), sheet = document.getElementById('sheet'), sin = document.getElementById('sheetIn');
 function openSheet(i){
