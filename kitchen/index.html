@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة المطابخ — تصميم جديد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a0d;--card:#10161c;--card2:#151d25;--line:#1f2a33;--txt:#eef3f7;--mut:#8b9aa8;--dim:#5d6d7b;
+--teal:#0fbf9a;--teal2:#0a8f75;--amber:#f0a63c;--red:#ef4d63;--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+body{max-width:430px;margin:0 auto;padding-bottom:104px;min-height:100vh}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+
+header{position:sticky;top:0;z-index:20;background:rgba(7,10,13,.92);backdrop-filter:blur(14px);
+ padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(31,42,51,.6)}
+.iconbtn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+header h1{font-size:15px;margin:0;flex:1;font-weight:700}
+header .sub{font-size:11px;color:var(--dim);margin:1px 0 0}
+
+.wrap{padding:14px 16px 0}
+.secHead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.secHead h2{font-size:14px;margin:0}
+.secHead span{font-size:11.5px;color:var(--dim)}
+
+/* project cards */
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.pcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pcard h3{margin:0;font-size:14.5px}
+.pcard .meta{font-size:11px;color:var(--dim);margin-top:3px}
+.badge{font-size:10.5px;padding:4px 9px;border-radius:20px;background:rgba(15,191,154,.12);
+ color:var(--teal);border:1px solid rgba(15,191,154,.28);font-weight:600;white-space:nowrap}
+.badge.warn{background:rgba(240,166,60,.12);color:var(--amber);border-color:rgba(240,166,60,.3)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.st{background:rgba(255,255,255,.025);border-radius:12px;padding:8px 10px}
+.st span{font-size:10px;color:var(--dim);display:block}
+.st b{font-size:13px}
+.prow{display:flex;gap:8px;margin-top:12px}
+.pbtn{flex:1;padding:11px;border-radius:12px;font-size:12.5px;font-weight:600;text-align:center;
+ background:var(--card2);border:1px solid var(--line)}
+.pbtn.p{background:var(--teal);border-color:var(--teal);color:#04120e;font-weight:700}
+.pbtn.d{color:var(--red)}
+
+/* unit editor */
+.utypes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px}
+.ut{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center}
+.ut svg{width:24px;height:24px;margin:0 auto 3px;display:block;stroke:var(--mut)}
+.ut span{font-size:10px;color:var(--mut)}
+.ut.on{background:rgba(15,191,154,.1);border-color:rgba(15,191,154,.5)}
+.ut.on svg{stroke:var(--teal)} .ut.on span{color:var(--teal);font-weight:600}
+
+.sketch{background:linear-gradient(170deg,#0e1a1f,#0b1116);border:1px solid var(--line);
+ border-radius:var(--r);padding:8px;position:relative;overflow:hidden}
+.sketch svg{display:block;width:100%;height:auto}
+.dimtag{position:absolute;font-size:10px;color:var(--mut);background:rgba(7,10,13,.75);padding:2px 6px;border-radius:6px}
+
+.pricebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;
+ background:linear-gradient(120deg,rgba(15,191,154,.14),rgba(15,191,154,.03));border:1px solid rgba(15,191,154,.3);
+ border-radius:16px;padding:12px 14px}
+.pricebar .l{font-size:11px;color:var(--mut)}
+.pricebar .v{font-size:22px;font-weight:700;color:var(--teal);letter-spacing:-.5px}
+.pricebar .v small{font-size:11px;color:var(--mut);font-weight:400}
+
+.field{margin-top:14px}
+.field label{font-size:11.5px;color:var(--mut);display:block;margin-bottom:6px}
+.inp{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.inp input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-family:inherit;font-size:16px;
+ padding:13px 0;font-weight:600;font-variant-numeric:tabular-nums}
+.inp .u{font-size:11px;color:var(--dim)}
+.chips{display:flex;gap:6px;overflow:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.ch{flex:none;padding:7px 13px;border-radius:20px;background:var(--card);border:1px solid var(--line);
+ font-size:12px;color:var(--mut);font-weight:600}
+.ch.on{background:#eef3f7;color:#070a0d;border-color:#eef3f7}
+.stepper{display:flex;align-items:center;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stepper button{width:46px;height:46px;font-size:19px;color:var(--teal);font-weight:700}
+.stepper span{flex:1;text-align:center;font-size:15px;font-weight:700}
+
+.tabs{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;z-index:30;
+ background:rgba(9,13,17,.95);border-top:1px solid var(--line);backdrop-filter:blur(14px);
+ display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--dim);padding:3px 0}
+.tb svg{width:21px;height:21px}
+.tb.on{color:var(--teal)}
+.hide{display:none}
+.total{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom));left:0;right:0;max-width:430px;margin:0 auto;
+ padding:0 16px;z-index:25}
+.total .in{background:rgba(15,191,154,.12);border:1px solid rgba(15,191,154,.35);backdrop-filter:blur(10px);
+ border-radius:16px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="iconbtn" onclick="go('list')">
+    <svg viewBox="0 0 24 24" width="18" fill="none" stroke="#9fb0bf" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div style="flex:1">
+    <h1 id="hTitle">مشاريع المطابخ</h1>
+    <p class="sub" id="hSub">٣ مشاريع · متزامن</p>
+  </div>
+  <button class="iconbtn">
+    <svg viewBox="0 0 24 24" width="18" fill="none" stroke="#f0a63c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+  </button>
+</header>
+
+<!-- LIST VIEW -->
+<div class="wrap" id="viewList">
+  <div style="display:flex;gap:8px;margin-top:2px">
+    <button class="pbtn p" style="flex:1.4">+ مشروع جديد</button>
+    <button class="pbtn">العملاء</button>
+    <button class="pbtn">المخزن</button>
+  </div>
+
+  <div class="secHead"><h2>شغّال عليه</h2><span>٣ مشاريع</span></div>
+
+  <div class="pcard" onclick="go('editor')">
+    <div class="top">
+      <div>
+        <h3>مطبخ محمد حسين سيد عليوه</h3>
+        <div class="meta">السويس · ٠١٢٨٢٦١٨١٣٣</div>
+      </div>
+      <span class="badge">شاف الفاتورة</span>
+    </div>
+    <div class="stats">
+      <div class="st"><span>وحدات</span><b class="num">٩</b></div>
+      <div class="st"><span>الإجمالي</span><b class="num">٤٢٬٥٠٠</b></div>
+      <div class="st"><span>آخر تعديل</span><b class="num">١٣/١٢</b></div>
+    </div>
+    <div class="prow">
+      <button class="pbtn p" onclick="event.stopPropagation();go('editor')">افتح الحاسبة</button>
+      <button class="pbtn" onclick="event.stopPropagation()">٣D</button>
+      <button class="pbtn" onclick="event.stopPropagation()">فاتورة</button>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="top">
+      <div><h3>مطبخ وليد سمسم</h3><div class="meta">الاربعين · ٠١٠٠١٣٧٣١٠٠</div></div>
+      <span class="badge warn">مستني رد</span>
+    </div>
+    <div class="stats">
+      <div class="st"><span>وحدات</span><b class="num">٥</b></div>
+      <div class="st"><span>الإجمالي</span><b class="num">٢٣٬٨٠٠</b></div>
+      <div class="st"><span>آخر تعديل</span><b class="num">١٣/١٢</b></div>
+    </div>
+    <div class="prow">
+      <button class="pbtn p">افتح الحاسبة</button>
+      <button class="pbtn">٣D</button>
+      <button class="pbtn">فاتورة</button>
+    </div>
+  </div>
+
+  <p style="font-size:11px;color:var(--dim);text-align:center;margin:18px 0">معاينة تصميم · الأرقام تجريبية</p>
+</div>
+
+<!-- EDITOR VIEW -->
+<div class="wrap hide" id="viewEditor">
+
+  <div class="utypes" id="types">
+    <button class="ut on" data-t="علوي">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="5" width="16" height="6" rx="1.5"/><path d="M4 11v4h16v-4"/></svg><span>علوي</span></button>
+    <button class="ut" data-t="سفلي">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="7" width="16" height="12" rx="1.5"/><path d="M12 7v12"/></svg><span>سفلي</span></button>
+    <button class="ut" data-t="دولاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18M9 9h.01M15 9h.01"/></svg><span>دولاب</span></button>
+    <button class="ut" data-t="ركنة">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M4 4h9v16H4z"/><path d="M13 20V11h7v9z"/></svg><span>ركنة</span></button>
+    <button class="ut" data-t="أدراج">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M5 9h14M5 14h14"/></svg><span>أدراج</span></button>
+  </div>
+
+  <div class="sketch">
+    <svg viewBox="0 0 340 170" id="dwg"></svg>
+    <span class="dimtag" style="top:8px;left:8px">سم</span>
+  </div>
+
+  <div class="pricebar">
+    <div>
+      <div class="l">سعر الوحدة (تقديري)</div>
+      <div class="v num" id="unitPrice">١٬٤٤٠ <small>ج.م</small></div>
+    </div>
+    <div style="text-align:left">
+      <div class="l">× عدد</div>
+      <div class="v num" id="qtyEcho" style="font-size:16px;color:#eef3f7">١</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>الأبعاد</label>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="inp"><input id="w" value="80" inputmode="numeric"><span class="u">ع</span></div>
+      <div class="inp"><input id="h" value="80" inputmode="numeric"><span class="u">ط</span></div>
+      <div class="inp"><input id="d" value="35" inputmode="numeric"><span class="u">ق</span></div>
+    </div>
+    <div class="chips" id="chipsW"></div>
+  </div>
+
+  <div class="field">
+    <label>عدد الوحدات المتشابهة</label>
+    <div class="stepper">
+      <button onclick="step(-1)">−</button>
+      <span class="num" id="qty">١</span>
+      <button onclick="step(1)">+</button>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin:18px 0 8px">
+    <button class="pbtn p" style="flex:1.6;padding:15px" onclick="go('list')">أضف للمشروع</button>
+    <button class="pbtn" style="padding:15px">مسح</button>
+  </div>
+</div>
+
+<div class="total hide" id="totalBar">
+  <div class="in">
+    <span style="font-size:12px;color:var(--mut)">إجمالي المشروع</span>
+    <b class="num" style="font-size:16px">٤٢٬٥٠٠ ج.م</b>
+  </div>
+</div>
+
+<nav class="tabs">
+  <button class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</button>
+  <button class="tb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>الوحدات</button>
+  <button class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>المعاينة</button>
+  <button class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>الإجمالي</button>
+  <button class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h7"/></svg>المزيد</button>
+</nav>
+
+<script>
+const AR = s => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace(/,/g,'٬');
+const fmt = n => AR(Math.round(n).toLocaleString('en-US'));
+
+let qty = 1;
+function go(v){
+  document.getElementById('viewList').classList.toggle('hide', v!=='list');
+  document.getElementById('viewEditor').classList.toggle('hide', v!=='editor');
+  document.getElementById('totalBar').classList.toggle('hide', v!=='editor');
+  document.getElementById('hTitle').textContent = v==='editor' ? 'مطبخ محمد حسين' : 'مشاريع المطابخ';
+  document.getElementById('hSub').textContent = v==='editor' ? '٩ وحدات · آخر تعديل ١٣/١٢' : '٣ مشاريع · متزامن';
+  window.scrollTo(0,0);
+  if(v==='editor') draw();
+}
+function step(d){ qty = Math.max(1, qty+d); document.getElementById('qty').textContent = AR(qty);
+  document.getElementById('qtyEcho').textContent = AR(qty); price(); }
+
+const typeSel = t => document.querySelector('.ut.on').dataset.t;
+document.querySelectorAll('.ut').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.ut').forEach(x=>x.classList.remove('on')); b.classList.add('on'); draw(); price();
+}));
+
+const WS=[30,40,45,50,60,70,80,90,100], HS=[35,60,70,80,90];
+document.getElementById('chipsW').innerHTML = WS.map(w=>`<button class="ch" onclick="setW(${w})">${AR(w)}</button>`).join('');
+function setW(w){ document.getElementById('w').value = w; draw(); price(); }
+
+function draw(){
+  const w = +document.getElementById('w').value || 80;
+  const h = +document.getElementById('h').value || 80;
+  const d = +document.getElementById('d').value || 35;
+  const t = typeSel();
+  const s = 250/Math.max(w,h);
+  const W = w*s, H = h*s, D = Math.min(46, d*s*0.9);
+  const x = 170 - W/2, y = 150 - H;
+  let body = '';
+  if(t==='علوي'){
+    body = `<rect x="${x}" y="${y}" width="${W}" height="${H*0.5}" rx="4" fill="rgba(15,191,154,.10)" stroke="#0fbf9a" stroke-width="2"/>
+      <path d="M${x+W/2} ${y} v${H*0.5}" stroke="#0fbf9a" stroke-width="1.2" opacity=".7"/>`;
+  } else if(t==='سفلي'){
+    body = `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="4" fill="rgba(15,191,154,.10)" stroke="#0fbf9a" stroke-width="2"/>
+      <path d="M${x+W/2} ${y} v${H}" stroke="#0fbf9a" stroke-width="1.2" opacity=".7"/>
+      <path d="M${x} ${y+H*0.45} h${W}" stroke="#0fbf9a" stroke-width="1" opacity=".45"/>`;
+  } else if(t==='أدراج'){
+    body = `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="4" fill="rgba(15,191,154,.10)" stroke="#0fbf9a" stroke-width="2"/>` +
+      [1,2,3].map(i=>`<path d="M${x} ${y+H*i/3} h${W}" stroke="#0fbf9a" stroke-width="1.2" opacity=".6"/>
+        <path d="M${x+W/2-12} ${y+H*i/3-H/6} h24" stroke="#8b9aa8" stroke-width="2" stroke-linecap="round"/>`).join('');
+  } else if(t==='دولاب'){
+    body = `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="4" fill="rgba(15,191,154,.10)" stroke="#0fbf9a" stroke-width="2"/>
+      <path d="M${x+W/2} ${y} v${H}" stroke="#0fbf9a" stroke-width="1.4"/>
+      <circle cx="${x+W/2-8}" cy="${y+H/2}" r="2" fill="#0fbf9a"/><circle cx="${x+W/2+8}" cy="${y+H/2}" r="2" fill="#0fbf9a"/>`;
+  } else {
+    body = `<path d="M${x} ${y} h${W} v${H} h${-W*0.45} v${-H*0.45} h${-W*0.55} z" fill="rgba(15,191,154,.10)" stroke="#0fbf9a" stroke-width="2"/>`;
+  }
+  const depth = `<path d="M${x} ${y} l${D*0.6} ${-D*0.42} h${W} l${-D*0.6} ${D*0.42}" fill="none" stroke="#0fbf9a" stroke-width="1.4" opacity=".55"/>
+    <path d="M${x+W} ${y+H} l${D*0.6} ${-D*0.42}" stroke="#0fbf9a" stroke-width="1.4" opacity=".55"/>`;
+  const dims = `
+    <path d="M${x} ${y+H+14} h${W}" stroke="#3b4b58" stroke-width="1"/>
+    <path d="M${x} ${y+H+10} v8 M${x+W} ${y+H+10} v8" stroke="#3b4b58" stroke-width="1"/>
+    <text x="${x+W/2}" y="${y+H+32}" fill="#8b9aa8" font-size="11" text-anchor="middle" font-family="IBM Plex Sans Arabic">${AR(w)} سم</text>
+    <path d="M${x-14} ${y} v${H}" stroke="#3b4b58" stroke-width="1"/>
+    <path d="M${x-18} ${y} h8 M${x-18} ${y+H} h8" stroke="#3b4b58" stroke-width="1"/>
+    <text x="${x-24}" y="${y+H/2}" fill="#8b9aa8" font-size="11" text-anchor="middle" font-family="IBM Plex Sans Arabic" transform="rotate(-90 ${x-24} ${y+H/2})">${AR(h)}</text>`;
+  document.getElementById('dwg').innerHTML = depth + body + dims;
+}
+function price(){
+  const w = +document.getElementById('w').value || 80;
+  const h = +document.getElementById('h').value || 80;
+  const d = +document.getElementById('d').value || 35;
+  const rate = 620; // ج.م لكل متر طول
+  const base = (w/100) * rate;
+  const depthF = 1 + Math.max(0,(d-35))/100;
+  const p = Math.round((base*depthF + 480) / 10)*10;
+  document.getElementById('unitPrice').innerHTML = fmt(p*qty) + ' <small>ج.م</small>';
+}
+['w','h','d'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{draw();price()}));
+document.querySelectorAll('[data-num]').forEach(e=>e.textContent = AR(e.dataset.num));
+draw(); price();
+</script>
+</body>
+</html>
