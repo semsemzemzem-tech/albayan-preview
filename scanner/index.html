@@ -214,31 +214,31 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <!-- قبل الافتتاح -->
   <div class="secHead"><h2>قبل الافتتاح</h2><button class="link">كل الأوامر</button></div>
   <div class="list" id="preList">
-  <button class="item" data-s="0">
+  <button class="item" data-s="0" onclick="openSheet(0)">
     <span class="rank num">١</span>
     <span class="nm"><b>أوراسكوم كونستراكشن</b><span>ORAS</span></span>
     <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"><path d="M1 17l7-4 6 3 8-7 7 2 6-6 8 3"/></svg>
     <span class="px"><b class="num">٣٢٧.٣</b><span class="up num">+١.٨٪</span></span>
   </button>
-  <button class="item" data-s="1">
+  <button class="item" data-s="1" onclick="openSheet(1)">
     <span class="rank num">٢</span>
     <span class="nm"><b>طلعت مصطفى</b><span>TMGH</span></span>
     <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"><path d="M1 17l7-4 6 3 8-7 7 2 6-6 8 3"/></svg>
     <span class="px"><b class="num">٨٢.٧٠</b><span class="up num">+٠.٤٪</span></span>
   </button>
-  <button class="item" data-s="2">
+  <button class="item" data-s="2" onclick="openSheet(2)">
     <span class="rank num">٣</span>
     <span class="nm"><b>البنك التجاري الدولي</b><span>COMI</span></span>
     <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"><path d="M1 5l7 4 6-3 8 7 7-2 6 6 8-3"/></svg>
     <span class="px"><b class="num">٨١.٢٥</b><span class="down num">−٠.٣٪</span></span>
   </button>
-  <button class="item" data-s="3">
+  <button class="item" data-s="3" onclick="openSheet(3)">
     <span class="rank num">٤</span>
     <span class="nm"><b>السويدي إلكتريك</b><span>SWDY</span></span>
     <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"><path d="M1 17l7-4 6 3 8-7 7 2 6-6 8 3"/></svg>
     <span class="px"><b class="num">٧١.٤٠</b><span class="up num">+٠.٩٪</span></span>
   </button>
-  <button class="item" data-s="4">
+  <button class="item" data-s="4" onclick="openSheet(4)">
     <span class="rank num">٥</span>
     <span class="nm"><b>المصرية للاتصالات</b><span>ETEL</span></span>
     <svg class="spark" viewBox="0 0 44 22" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"><path d="M1 17l7-4 6 3 8-7 7 2 6-6 8 3"/></svg>
@@ -306,47 +306,45 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 <div class="sheet" id="sheet"><div class="grab"></div><div class="in" id="sheetIn"></div></div>
 
 <script>
-const ar = s => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-document.querySelectorAll('[data-num]').forEach(el => {
-  el.textContent = ar(el.dataset.num).replace(/-/g,'−').replace(/%/g,'٪');
-});
-
-const pre = [
-  {n:'ORAS', ar:'أوراسكوم كونستراكشن', px:'327.3', ch:'+1.8%', dir:'up'},
-  {n:'TMGH', ar:'طلعت مصطفى', px:'82.70', ch:'+0.4%', dir:'up'},
-  {n:'COMI', ar:'البنك التجاري الدولي', px:'81.25', ch:'-0.3%', dir:'down'},
-  {n:'SWDY', ar:'السويدي إلكتريك', px:'71.40', ch:'+0.9%', dir:'up'},
-  {n:'ETEL', ar:'المصرية للاتصالات', px:'44.10', ch:'+0.2%', dir:'up'}
+const AR = s => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace(/-/g,'−').replace(/%/g,'٪');
+const STOCKS = [
+ {ar:'أوراسكوم كونستراكشن', n:'ORAS', px:'327.3', ch:'+1.8%', d:'up', hi:'329.5', lo:'321.0', vol:'1.42', val:'327.3', ord:'812'},
+ {ar:'طلعت مصطفى', n:'TMGH', px:'82.70', ch:'+0.4%', d:'up', hi:'83.4', lo:'81.9', vol:'2.10', val:'155.9', ord:'1,204'},
+ {ar:'البنك التجاري الدولي', n:'COMI', px:'81.25', ch:'-0.3%', d:'down', hi:'82.0', lo:'80.6', vol:'3.05', val:'216.5', ord:'980'},
+ {ar:'السويدي إلكتريك', n:'SWDY', px:'71.40', ch:'+0.9%', d:'up', hi:'72.1', lo:'70.2', vol:'1.86', val:'98.4', ord:'640'},
+ {ar:'المصرية للاتصالات', n:'ETEL', px:'44.10', ch:'+0.2%', d:'up', hi:'44.6', lo:'43.5', vol:'2.40', val:'88.0', ord:'512'}
 ];
-
-  <path d="${up?'M1 17l7-4 6 3 8-7 7 2 6-6 8 3':'M1 5l7 4 6-3 8 7 7-2 6 6 8-3'}"/></svg>`;
-
-
-
-const bg = document.getElementById('bg'), sheet = document.getElementById('sheet'), sin = document.getElementById('sheetIn');
 function openSheet(i){
-  const s = pre[i];
-  sin.innerHTML = `
-    <h3>${s.ar}</h3>
-    <div class="meta">${s.n} · EGX · قطاع البناء</div>
-    <div class="big num">${ar(s.px)} <span style="font-size:14px;color:var(--mut)">ج.م</span></div>
-    <div class="delta ${s.dir} num">${ar(s.ch)} اليوم · +${ar('1.20')} ج.م</div>
-    <div class="grid2">
-      <div class="kv"><span>أعلى / أدنى</span><b class="num">${ar('329.5')} / ${ar('321.0')}</b></div>
-      <div class="kv"><span>الكمية</span><b class="num">${ar('1.42')} مليون</b></div>
-      <div class="kv"><span>قيمة التداول</span><b class="num">${ar('327.3')} م</b></div>
-      <div class="kv"><span>أوامر قبل الافتتاح</span><b class="num">${ar('812')} أمر</b></div>
-    </div>
-    <div class="actions"><button class="btn p">تنبيه سعري</button><button class="btn s">أضف للمحفظة</button></div>
-    <p class="note">ده معاينة تصميم · الأرقام من آخر جلسة</p>`;
-  bg.classList.add('on'); sheet.classList.add('on');
+  const s = STOCKS[i] || STOCKS[0];
+  const html = '<h3>'+s.ar+'</h3>'+
+   '<div class="meta">'+s.n+' · EGX · قطاع البناء</div>'+
+   '<div class="big num">'+AR(s.px)+' <span style="font-size:14px;color:var(--mut)">ج.م</span></div>'+
+   '<div class="delta '+s.d+' num">'+AR(s.ch)+' اليوم</div>'+
+   '<div class="grid2">'+
+     '<div class="kv"><span>أعلى / أدنى</span><b class="num">'+AR(s.hi)+' / '+AR(s.lo)+'</b></div>'+
+     '<div class="kv"><span>الكمية</span><b class="num">'+AR(s.vol)+' مليون</b></div>'+
+     '<div class="kv"><span>قيمة التداول</span><b class="num">'+AR(s.val)+' م</b></div>'+
+     '<div class="kv"><span>أوامر قبل الافتتاح</span><b class="num">'+AR(s.ord)+' أمر</b></div>'+
+   '</div>'+
+   '<div class="actions"><button class="btn p" onclick="closeSheet()">تنبيه سعري</button><button class="btn s" onclick="closeSheet()">أضف للمحفظة</button></div>'+
+   '<p class="note">ده معاينة تصميم · الأرقام من آخر جلسة</p>';
+  document.getElementById('sheetIn').innerHTML = html;
+  document.getElementById('bg').classList.add('on');
+  document.getElementById('sheet').classList.add('on');
 }
-function closeSheet(){ bg.classList.remove('on'); sheet.classList.remove('on'); }
-document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>openSheet(+b.dataset.s)));
-bg.addEventListener('click',closeSheet);
-document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-}));
+function closeSheet(){
+  document.getElementById('bg').classList.remove('on');
+  document.getElementById('sheet').classList.remove('on');
+}
+document.querySelectorAll('[data-num]').forEach(function(el){
+  el.textContent = AR(el.dataset.num);
+});
+document.querySelectorAll('.nb').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.nb').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+  });
+});
 </script>
 </body>
 </html>
