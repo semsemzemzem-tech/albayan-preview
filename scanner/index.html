@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سكانر البورصة — تصميم جديد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#101721; --card:#141d29; --card2:#18232f;
+  --line:#22303f; --txt:#eef4fb; --mut:#8ba0b6; --dim:#61758a;
+  --up:#22c55e; --down:#f43f5e; --gold:#f5b83d; --accent:#2f7cf6;
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{max-width:430px;margin:0 auto;padding-bottom:96px;position:relative;overflow-x:hidden}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#0b0f14 72%,rgba(11,15,20,.86));
+  padding:14px 16px 10px;border-bottom:1px solid rgba(34,48,63,.5);backdrop-filter:blur(12px)}
+.topRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#1b2c45,#0e1a2a);
+  border:1px solid #26384d;display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.brand h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-.2px}
+.brand p{margin:1px 0 0;font-size:11px;color:var(--dim)}
+.bell{position:relative;width:38px;height:38px;border-radius:12px;background:var(--card);
+  border:1px solid var(--line);display:grid;place-items:center}
+.bell .dot{position:absolute;top:6px;left:7px;background:var(--down);color:#fff;font-size:9px;
+  min-width:15px;height:15px;border-radius:8px;display:grid;place-items:center;padding:0 3px}
+.state{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(245,184,61,.12);color:var(--gold);
+  border:1px solid rgba(245,184,61,.28);padding:4px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+
+/* generic */
+.wrap{padding:14px 16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.secHead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.secHead h2{font-size:14.5px;margin:0;font-weight:700}
+.secHead span{font-size:11.5px;color:var(--dim)}
+.link{font-size:11.5px;color:var(--accent);font-weight:600}
+
+/* verdict card */
+.verdict{position:relative;overflow:hidden;background:
+  radial-gradient(120% 100% at 100% 0%,rgba(34,197,94,.14),transparent 60%),
+  linear-gradient(160deg,#16222f,#121a24)}
+.verdict .tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+  color:var(--up);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);
+  padding:5px 10px;border-radius:20px}
+.verdict h3{margin:12px 0 6px;font-size:19px;line-height:1.5;font-weight:700;letter-spacing:-.2px}
+.verdict h3 b{color:var(--up);font-weight:700}
+.verdict h3 s{color:var(--down);text-decoration:none;font-weight:700}
+.verdict .sub{margin:0;font-size:12px;color:var(--mut);line-height:1.7}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:9px 10px}
+.chip .k{font-size:10.5px;color:var(--dim);display:block;margin-bottom:3px}
+.chip .v{font-size:13.5px;font-weight:700}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* flow bars */
+.flow{display:flex;flex-direction:column;gap:14px}
+.grp{font-size:11.5px;color:var(--dim);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0}
+.row .lbl{width:62px;font-size:12px;color:var(--mut);flex:none}
+.bar{flex:1;height:9px;border-radius:6px;background:#1b2733;position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:6px;display:block}
+.row .val{width:74px;text-align:left;font-size:12.5px;font-weight:700;flex:none}
+.sep{height:1px;background:rgba(34,48,63,.7);margin:4px 0}
+
+/* list */
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:12px 14px;width:100%;text-align:right}
+.rank{width:24px;height:24px;border-radius:8px;background:#1b2733;color:var(--mut);font-size:11px;
+  display:grid;place-items:center;font-weight:700;flex:none}
+.item .nm{flex:1;min-width:0}
+.item .nm b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .nm span{font-size:11px;color:var(--dim)}
+.item .px{text-align:left;flex:none}
+.item .px b{display:block;font-size:13.5px;font-weight:700}
+.item .px span{font-size:11px;font-weight:600}
+.spark{width:44px;height:22px;flex:none;opacity:.9}
+
+/* session table */
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tr{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid rgba(34,48,63,.55)}
+.tr:last-child{border-bottom:0}
+.tr .t1{flex:1;font-size:12.5px}
+.tr .t1 small{display:block;color:var(--dim);font-size:10.5px}
+.tr .t2{font-size:12.5px;font-weight:700}
+.mbar{height:6px;border-radius:4px;background:#1b2733;width:56px;overflow:hidden;flex:none}
+.mbar i{display:block;height:100%;background:var(--accent)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;overflow:auto;padding:2px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:7px 13px;border-radius:20px;background:var(--card);border:1px solid var(--line);
+  font-size:12px;color:var(--mut);font-weight:600}
+.tab.on{background:#eef4fb;color:#0b0f14;border-color:#eef4fb}
+
+/* search */
+.search{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:12px 14px;margin-top:12px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-family:inherit;font-size:13px}
+.search input::placeholder{color:var(--dim)}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;z-index:40;
+  background:rgba(13,19,26,.94);border-top:1px solid var(--line);backdrop-filter:blur(14px);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--dim);font-size:10px;padding:4px 0}
+.nb svg{width:21px;height:21px}
+.nb.on{color:#eef4fb}
+.nb.on .ic{background:rgba(47,124,246,.16);border-radius:12px}
+
+/* sheet */
+.sheetBg{position:fixed;inset:0;background:rgba(5,8,12,.62);backdrop-filter:blur(3px);z-index:50;
+  opacity:0;pointer-events:none;transition:.22s}
+.sheetBg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;z-index:60;
+  background:var(--bg2);border-radius:26px 26px 0 0;border-top:1px solid var(--line);
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow:auto}
+.sheet.on{transform:translateY(0)}
+.grab{width:42px;height:4px;border-radius:3px;background:#2a3a4b;margin:10px auto 4px}
+.sheet .in{padding:8px 18px 26px}
+.sheet h3{margin:6px 0 2px;font-size:17px}
+.sheet .meta{font-size:11.5px;color:var(--dim)}
+.big{font-size:34px;font-weight:700;margin:14px 0 2px;letter-spacing:-1px}
+.delta{font-size:13px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.kv span{font-size:10.5px;color:var(--dim);display:block}
+.kv b{font-size:13.5px}
+.actions{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;padding:13px;border-radius:14px;font-size:13px;font-weight:700;text-align:center}
+.btn.p{background:#eef4fb;color:#0b0f14}
+.btn.s{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.note{margin-top:14px;font-size:11px;color:var(--dim);line-height:1.7;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="topRow">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 4-6 5 4"/><path d="M3 21h18"/></svg>
+      </div>
+      <div>
+        <h1>سكانر البورصة</h1>
+        <p>البورصة المصرية · EGX 30</p>
+      </div>
+    </div>
+    <button class="bell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#9db4cc" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      <span class="dot num" data-num="7">٧</span>
+    </button>
+  </div>
+  <div class="state">
+    <span class="pill"><i></i> الجلسة مقفولة</span>
+    <span>آخر تحديث <span class="num" data-num="13:30">١٣:٣٠</span> · جلسة <span class="num" data-num="24-12-2026">٢٤-١٢-٢٠٢٦</span></span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- قرار الجلسة -->
+  <div class="card verdict">
+    <span class="tag">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 14l5-5 4 4 7-7"/><path d="M15 6h5v5"/></svg>
+      إشارة الجلسة: إيجابية
+    </span>
+    <h3>الأجانب صافي <b>شراء <span class="num" data-num="158.0">١٥٨٫٠</span> مليون</b>، والمصريين صافي <s>بيع <span class="num" data-num="138.6">١٣٨٫٦</span> مليون</s>.</h3>
+    <p class="sub">المؤشر أغلق <span class="num" data-num="41650.18">٤١٦٥٠٫١٨</span> (+<span class="num" data-num="0.93%">٠٫٩٣٪</span>) على سيولة <span class="num" data-num="6.2">٦٫٢</span> مليار جنيه — دخول مؤسسات أجنبية على الأسهم الكبيرة.</p>
+    <div class="chips">
+      <div class="chip"><span class="k">المؤشر</span><span class="v num" data-num="41650">٤١٦٥٠</span></div>
+      <div class="chip"><span class="k">قيمة التداول</span><span class="v num" data-num="6.2B">٦٫٢ مليار</span></div>
+      <div class="chip"><span class="k">أسهم صاعدة</span><span class="v up num" data-num="128">١٢٨</span></div>
+    </div>
+  </div>
+
+  <!-- تدفق المستثمرين -->
+  <div class="secHead"><h2>تدفق المستثمرين</h2><span>مليون جنيه · جلسة ٢٤-١٢</span></div>
+  <div class="card">
+    <div class="flow">
+      <div>
+        <div class="grp"><span>المصريين</span><span class="down num" data-num="-138.6M">−١٣٨٫٦ م</span></div>
+        <div class="row"><span class="lbl">أفراد</span><span class="bar"><i style="right:0;width:60%;background:var(--down);opacity:.85"></i></span><span class="val down num" data-num="-83.0M">−٨٣٫٠ م</span></div>
+        <div class="row"><span class="lbl">مؤسسات</span><span class="bar"><i style="right:0;width:40%;background:var(--down)"></i></span><span class="val down num" data-num="-55.5M">−٥٥٫٥ م</span></div>
+      </div>
+      <div class="sep"></div>
+      <div>
+        <div class="grp"><span>العرب</span><span class="down num" data-num="-19.4M">−١٩٫٤ م</span></div>
+        <div class="row"><span class="lbl">أفراد</span><span class="bar"><i style="right:0;width:6%;background:var(--down)"></i></span><span class="val down num" data-num="-0.8M">−٠٫٨ م</span></div>
+        <div class="row"><span class="lbl">مؤسسات</span><span class="bar"><i style="right:0;width:16%;background:var(--down)"></i></span><span class="val down num" data-num="-18.6M">−١٨٫٦ م</span></div>
+      </div>
+      <div class="sep"></div>
+      <div>
+        <div class="grp"><span>الأجانب</span><span class="up num" data-num="158.0M">+١٥٨٫٠ م</span></div>
+        <div class="row"><span class="lbl">أفراد</span><span class="bar"><i style="right:0;width:18%;background:var(--up)"></i></span><span class="val up num" data-num="18.0M">+١٨٫٠ م</span></div>
+        <div class="row"><span class="lbl">مؤسسات</span><span class="bar"><i style="right:0;width:100%;background:var(--up)"></i></span><span class="val up num" data-num="140.0M">+١٤٠٫٠ م</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- قبل الافتتاح -->
+  <div class="secHead"><h2>قبل الافتتاح</h2><button class="link">كل الأوامر</button></div>
+  <div class="list" id="preList"></div>
+
+  <!-- أعلى ١٠ بقيمة التداول -->
+  <div class="secHead"><h2>أعلى ١٠ بقيمة التداول</h2><span>مليون جنيه</span></div>
+  <div class="tbl" id="topList"></div>
+
+  <p class="note">الأرقام لآخر جلسة مكتملة · المصدر EGX · التصميم ده معاينة</p>
+</div>
+
+<nav class="nav">
+  <button class="nb on">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 17l5-6 4 3 4-6 5 4"/></svg></span>الرئيسية
+  </button>
+  <button class="nb">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>السوق
+  </button>
+  <button class="nb">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span>أدمن
+  </button>
+  <button class="nb">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/></svg></span>محفظتي
+  </button>
+  <button class="nb">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/></svg></span>التنبيهات
+  </button>
+</nav>
+
+<div class="sheetBg" id="bg"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="in" id="sheetIn"></div></div>
+
+<script>
+const ar = s => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+document.querySelectorAll('[data-num]').forEach(el => {
+  el.textContent = ar(el.dataset.num).replace(/-/g,'−').replace(/%/g,'٪');
+});
+
+const pre = [
+  {n:'ORAS', ar:'أوراسكوم كونستراكشن', px:'327.3', ch:'+1.8%', dir:'up'},
+  {n:'TMGH', ar:'طلعت مصطفى', px:'82.70', ch:'+0.4%', dir:'up'},
+  {n:'COMI', ar:'البنك التجاري الدولي', px:'81.25', ch:'-0.3%', dir:'down'},
+  {n:'SWDY', ar:'السويدي إلكتريك', px:'71.40', ch:'+0.9%', dir:'up'},
+  {n:'ETEL', ar:'المصرية للاتصالات', px:'44.10', ch:'+0.2%', dir:'up'}
+];
+const top = [
+  {n:'ORAS', ar:'أوراسكوم كونستراكشن', v:'327.3', b:100},
+  {n:'COMI', ar:'البنك التجاري الدولي', v:'216.5', b:66},
+  {n:'TMGH', ar:'طلعت مصطفى', v:'155.9', b:48},
+  {n:'CRST', ar:'ليفت سلاب مصر', v:'140.5', b:43},
+  {n:'HELI', ar:'مصر الجديدة للإسكان', v:'81', b:25}
+];
+
+const spark = (up) => `<svg class="spark" viewBox="0 0 44 22" fill="none" stroke="${up?'#22c55e':'#f43f5e'}" stroke-width="1.8" stroke-linecap="round">
+  <path d="${up?'M1 17l7-4 6 3 8-7 7 2 6-6 8 3':'M1 5l7 4 6-3 8 7 7-2 6 6 8-3'}"/></svg>`;
+
+document.getElementById('preList').innerHTML = pre.map((s,i)=>`
+  <button class="item" data-s="${i}">
+    <span class="rank num">${ar(i+1)}</span>
+    <span class="nm"><b>${s.ar}</b><span>${s.n}</span></span>
+    ${spark(s.dir==='up')}
+    <span class="px"><b class="num">${ar(s.px)}</b><span class="${s.dir} num">${ar(s.ch)}</span></span>
+  </button>`).join('');
+
+document.getElementById('topList').innerHTML = top.map((s,i)=>`
+  <div class="tr">
+    <span class="rank num">${ar(i+1)}</span>
+    <span class="t1">${s.ar}<small>${s.n}</small></span>
+    <span class="mbar"><i style="width:${s.b}%"></i></span>
+    <span class="t2 num">${ar(s.v)}</span>
+  </div>`).join('');
+
+const bg = document.getElementById('bg'), sheet = document.getElementById('sheet'), sin = document.getElementById('sheetIn');
+function openSheet(i){
+  const s = pre[i];
+  sin.innerHTML = `
+    <h3>${s.ar}</h3>
+    <div class="meta">${s.n} · EGX · قطاع البناء</div>
+    <div class="big num">${ar(s.px)} <span style="font-size:14px;color:var(--mut)">ج.م</span></div>
+    <div class="delta ${s.dir} num">${ar(s.ch)} اليوم · +${ar('1.20')} ج.م</div>
+    <div class="grid2">
+      <div class="kv"><span>أعلى / أدنى</span><b class="num">${ar('329.5')} / ${ar('321.0')}</b></div>
+      <div class="kv"><span>الكمية</span><b class="num">${ar('1.42')} مليون</b></div>
+      <div class="kv"><span>قيمة التداول</span><b class="num">${ar('327.3')} م</b></div>
+      <div class="kv"><span>أوامر قبل الافتتاح</span><b class="num">${ar('812')} أمر</b></div>
+    </div>
+    <div class="actions"><button class="btn p">تنبيه سعري</button><button class="btn s">أضف للمحفظة</button></div>
+    <p class="note">ده معاينة تصميم · الأرقام من آخر جلسة</p>`;
+  bg.classList.add('on'); sheet.classList.add('on');
+}
+function closeSheet(){ bg.classList.remove('on'); sheet.classList.remove('on'); }
+document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>openSheet(+b.dataset.s)));
+bg.addEventListener('click',closeSheet);
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+}));
+</script>
+</body>
+</html>
