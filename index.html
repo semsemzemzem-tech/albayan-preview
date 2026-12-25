@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البيان — معاينة التصميم الجديد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7EF; --ink:#14231C; --muted:#6B7B72;
+    --green:#0F5132; --green-2:#0B3D26; --gold:#C9A227; --card:#fff;
+    --line:#E7DFCE;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    background:#EAE4D6; color:var(--ink);
+  }
+  /* concept switcher (preview only) */
+  .switch{
+    position:sticky; top:0; z-index:50; display:flex; gap:8px; padding:10px 12px;
+    background:#111a15; color:#fff; font-size:13px; justify-content:center; flex-wrap:wrap;
+  }
+  .switch button{
+    font-family:inherit; font-size:13px; padding:8px 14px; border-radius:999px; cursor:pointer;
+    border:1px solid #3a4a41; background:#1d2a23; color:#dfe7e1;
+  }
+  .switch button.on{background:var(--gold); color:#231a00; border-color:var(--gold); font-weight:700}
+  .switch .note{opacity:.65; font-size:11px; align-self:center}
+
+  .app{max-width:430px; margin:0 auto; min-height:100vh; position:relative; padding-bottom:76px}
+  .concept{display:none}
+  .concept.on{display:block}
+
+  /* ============ A — «قارئ» ============ */
+  #A{background:var(--cream)}
+  #A .top{display:flex; align-items:center; gap:10px; padding:16px 18px 6px}
+  #A .mark{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:16px}
+  #A .brand{font-weight:800;font-size:19px;line-height:1}
+  #A .brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:3px}
+  #A .top .sp{flex:1}
+  #A .iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;color:var(--green)}
+  #A .hi{padding:6px 18px 0;font-size:13px;color:var(--muted)}
+  #A .resume{
+    margin:12px 16px; border-radius:22px; padding:18px; color:#fff;
+    background:linear-gradient(160deg,#12603c,#0b3d26 70%);
+    box-shadow:0 10px 24px rgba(15,81,50,.22); position:relative; overflow:hidden;
+  }
+  #A .resume:after{content:"";position:absolute;inset:auto -30px -60px auto;width:170px;height:170px;border-radius:50%;background:rgba(201,162,39,.18)}
+  #A .resume .k{font-size:12px;opacity:.85}
+  #A .resume h2{margin:6px 0 2px;font-size:23px;font-weight:800}
+  #A .resume p{margin:0;font-size:12.5px;opacity:.85}
+  #A .resume .go{
+    margin-top:14px; display:inline-flex; align-items:center; gap:8px; background:var(--gold); color:#221a00;
+    font-weight:700; font-size:14px; padding:11px 20px; border-radius:999px; border:0; font-family:inherit; cursor:pointer;
+  }
+  #A .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:6px 16px 0}
+  #A .tile{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 14px; text-align:right;
+    font-family:inherit; cursor:pointer; display:block; width:100%;
+  }
+  #A .tile .ic{width:40px;height:40px;border-radius:12px;background:#EAF1EA;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+  #A .tile b{display:block;font-size:15px}
+  #A .tile span{font-size:11.5px;color:var(--muted)}
+  #A .strip{padding:18px 16px 4px;display:flex;align-items:center;justify-content:space-between}
+  #A .strip h3{margin:0;font-size:14px}
+  #A .strip a{font-size:12px;color:var(--green);text-decoration:none}
+  #A .chips{display:flex;gap:10px;overflow:auto;padding:10px 16px 6px}
+  #A .chip{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12.5px;min-width:132px}
+  #A .chip b{display:block;font-size:13px;margin-bottom:2px}
+  #A .radio{margin:8px 16px 0;display:flex;align-items:center;gap:12px;background:#0F5132;color:#fff;border-radius:18px;padding:14px}
+  #A .radio .dot{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#221a00;display:grid;place-items:center;font-size:16px}
+  #A .radio b{font-size:13.5px;display:block}
+  #A .radio span{font-size:11px;opacity:.8}
+
+  /* ============ B — «بطاقات» ============ */
+  #B{background:#07231B; color:#F2EFE4}
+  #B .hero{padding:22px 20px 10px;text-align:center}
+  #B .hero .ring{width:64px;height:64px;margin:0 auto 10px;border-radius:20px;background:linear-gradient(160deg,#C9A227,#8a6d10);display:grid;place-items:center;font-size:26px;color:#221a00}
+  #B .hero h1{margin:0;font-size:22px;font-weight:800}
+  #B .hero p{margin:6px 0 0;font-size:12px;opacity:.7}
+  #B .stats{display:flex;gap:10px;padding:16px 16px 0}
+  #B .stat{flex:1;background:#0d3128;border:1px solid #17453a;border-radius:16px;padding:12px 8px;text-align:center}
+  #B .stat b{display:block;font-size:20px;color:var(--gold)}
+  #B .stat span{font-size:10.5px;opacity:.75}
+  #B .big{margin:14px 16px;display:grid;gap:10px;padding-bottom:130px}
+  #B .row{display:flex;align-items:center;gap:12px;background:#0d3128;border:1px solid #17453a;border-radius:16px;padding:14px;font-family:inherit;color:inherit;text-align:right;cursor:pointer;width:100%}
+  #B .row .ic{width:42px;height:42px;border-radius:12px;background:#123f34;display:grid;place-items:center;font-size:19px}
+  #B .row b{font-size:14.5px;display:block}
+  #B .row span{font-size:11px;opacity:.7}
+  #B .row .arrow{margin-inline-start:auto;opacity:.5}
+  #B .playbar{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);width:min(398px,calc(100% - 24px));background:#C9A227;color:#221a00;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700}
+
+  /* ============ C — «شريط» ============ */
+  #C{background:#fff}
+  #C .head{padding:16px 18px 8px;display:flex;align-items:center;gap:10px}
+  #C .head b{font-size:17px;font-weight:800}
+  #C .head .live{margin-inline-start:auto;font-size:11px;background:#FDECEC;color:#B42318;border-radius:999px;padding:5px 10px;font-weight:700}
+  #C .today{margin:6px 16px;border-radius:20px;padding:16px;background:#FBF7EF;border:1px solid var(--line)}
+  #C .today .tag{font-size:11px;color:var(--gold);font-weight:700}
+  #C .today .ayah{font-family:'Amiri',serif;font-size:19px;line-height:1.9;margin:8px 0 4px}
+  #C .today .src{font-size:11px;color:var(--muted)}
+  #C .feed{display:grid;gap:10px;padding:6px 16px 130px}
+  #C .item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px}
+  #C .item .ic{width:40px;height:40px;border-radius:12px;background:#EAF1EA;display:grid;place-items:center;font-size:18px}
+  #C .item b{font-size:13.5px;display:block}
+  #C .item span{font-size:11px;color:var(--muted)}
+  #C .dock{
+    position:fixed;bottom:74px;left:50%;transform:translateX(-50%);width:min(398px,calc(100% - 24px));
+    background:#0F5132;color:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;
+    box-shadow:0 12px 26px rgba(15,81,50,.28)
+  }
+  #C .dock .b{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#221a00;display:grid;place-items:center}
+  #C .dock b{font-size:12.5px;display:block}
+  #C .dock span{font-size:10.5px;opacity:.8}
+  #C .dock .wave{margin-inline-start:auto;display:flex;gap:2px;align-items:flex-end;height:18px}
+  #C .dock .wave i{display:block;width:3px;background:#C9A227;border-radius:2px;animation:w 1s infinite ease-in-out}
+  @keyframes w{0%,100%{height:5px}50%{height:16px}}
+
+  /* bottom nav (shared) */
+  .nav{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);
+    display:flex;justify-content:space-around;align-items:center;padding:8px 6px 10px;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  }
+  #B .nav{background:rgba(7,35,27,.96);border-top:1px solid #17453a}
+  .nav button{background:0;border:0;font-family:inherit;font-size:10.5px;color:var(--muted);display:grid;justify-items:center;gap:3px;cursor:pointer;padding:4px 10px}
+  .nav button .i{font-size:18px}
+  .nav button.on{color:var(--green);font-weight:700}
+  #B .nav button{color:#8fa79b}
+  #B .nav button.on{color:var(--gold)}
+
+  /* detail sheet */
+  .sheet{display:none;position:fixed;inset:0;background:#FBF7EF;z-index:80;max-width:430px;margin:0 auto;overflow:auto}
+  .sheet.on{display:block}
+  .sheet .bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#FBF7EF}
+  .sheet .bar b{font-size:16px}
+  .sheet .bar button{margin-inline-start:auto;border:0;background:#0F5132;color:#fff;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:12px;cursor:pointer}
+  .sheet ul{list-style:none;margin:0;padding:8px 12px 40px}
+  .sheet li{display:flex;align-items:center;gap:12px;padding:13px 10px;border-bottom:1px solid #EFE8D8;font-size:14px}
+  .sheet li .n{width:30px;height:30px;border-radius:10px;background:#EAF1EA;display:grid;place-items:center;font-size:12px;color:#0F5132;font-weight:700}
+  .sheet li .meta{margin-inline-start:auto;font-size:11px;color:#8b9a92}
+  .sheet .reader{padding:18px}
+  .sheet .reader .h{font-size:12px;color:#6B7B72}
+  .sheet .reader h2{margin:4px 0 10px;font-size:20px}
+  .sheet .reader .body{font-family:'Amiri',serif;font-size:19px;line-height:2.1;text-align:justify}
+  .sheet .tabs{display:flex;gap:8px;padding:0 16px 12px}
+  .sheet .tabs span{font-size:12px;border:1px solid #E7DFCE;border-radius:999px;padding:7px 12px;background:#fff}
+  .sheet .tabs span.on{background:#0F5132;color:#fff;border-color:#0F5132}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.5 1.5M16.5 16.5L18 18M18 6l-1.5 1.5M7.5 16.5L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M8 7h7M8 10.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="ic-mosque" viewBox="0 0 24 24"><path d="M4 20v-6.5c0-3 3.6-4.2 3.6-7.1C7.6 5 12 3 12 3s4.4 2 4.4 3.4c0 2.9 3.6 4.1 3.6 7.1V20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M2.5 20h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 20v-4a2 2 0 0 1 4 0v4" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+<symbol id="ic-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="8.5" cy="14" r="2.4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M14 12.5h4M14 16h4M7 8l9-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M15.5 8.5l-2 5.5-5.5 2 2-5.5z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M18.5 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="currentColor"/></symbol>
+<symbol id="ic-repeat" viewBox="0 0 24 24"><path d="M4 9a5 5 0 0 1 5-5h9m0 0l-3-3m3 3l-3 3M20 15a5 5 0 0 1-5 5H6m0 0l3 3m-3-3l3-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-beads" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="17" cy="7.5" r="1.6" fill="currentColor"/><circle cx="19" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="20" r="1.6" fill="currentColor"/><circle cx="7" cy="17.5" r="1.6" fill="currentColor"/><circle cx="5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="7" cy="7.5" r="1.6" fill="currentColor"/></symbol>
+<symbol id="ic-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v11a3 3 0 0 0 3 3H8a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M8 8h7M8 11.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="ic-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+</defs></svg>
+<div class="switch">
+  <button data-c="A" class="on">مفهوم ١ · قارئ</button>
+  <button data-c="B">مفهوم ٢ · بطاقات</button>
+  <button data-c="C">مفهوم ٣ · شريط</button>
+  <span class="note">معاينة تصميم — مش الموقع الحالي</span>
+</div>
+
+<!-- ================= A ================= -->
+<div class="app concept on" id="A">
+  <div class="top">
+    <div class="mark"><svg width="18" height="18" viewBox="0 0 24 24" style=""><use href="#ic-book"/></svg></div>
+    <div class="brand">البيان<small>قرآن كريم وتفسير</small></div>
+    <div class="sp"></div>
+    <button class="iconbtn" onclick="alert('الإعدادات')"><svg width="17" height="17" viewBox="0 0 24 24" style=""><use href="#ic-gear"/></svg></button>
+  </div>
+  <div class="hi">أهلاً محمد</div>
+  <div class="resume">
+    <div class="k" id="resumeK">كمّل من حيث وقفت</div>
+    <h2 id="resumeT">سورة الكهف</h2>
+    <p id="resumeP">الآية ٤٥ · تفسير الميسر</p>
+    <button class="go" id="resumeB" onclick="openSheet('sura')">أكمل القراءة ←</button>
+  </div>
+  <div class="grid">
+    <button class="tile" onclick="openSheet('sura')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-book"/></svg></div><b>المصحف</b><span>١١٤ سورة · ٣ تفاسير</span></button>
+    <button class="tile" onclick="openSheet('hadith')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-mosque"/></svg></div><b>الأحاديث</b><span>٣٠٧ حديث · ١٢٨ مسموع</span></button>
+    <button class="tile" onclick="alert('الراديو')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-radio"/></svg></div><b>الراديو</b><span>١٩ إذاعة مباشرة</span></button>
+    <button class="tile" onclick="alert('القبلة والمواقيت')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-compass"/></svg></div><b>القبلة والصلاة</b><span>المواقيت والأذان</span></button>
+  </div>
+  <div class="strip"><h3>أذكار الصباح</h3><a href="#">كل الأذكار</a></div>
+  <div class="chips">
+    <div class="chip"><b>سبحان الله وبحمده</b>١٠٠ مرة</div>
+    <div class="chip"><b>آية الكرسي</b>حفظ ومراجعة</div>
+    <div class="chip"><b>قصة الصحابي</b>٥ دقائق</div>
+  </div>
+  <div class="radio">
+    <div class="dot"><svg width="16" height="16" viewBox="0 0 24 24" style=""><use href="#ic-play"/></svg></div>
+    <div><b>القرآن الكريم من القاهرة</b><span>بث مباشر · جودة عالية</span></div>
+  </div>
+  <nav class="nav">
+    <button class="on"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-home"/></svg></span>الرئيسية</button>
+    <button onclick="openSheet('sura')"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-book"/></svg></span>المصحف</button>
+    <button onclick="openSheet('hadith')"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-mosque"/></svg></span>الأحاديث</button>
+    <button><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-more"/></svg></span>المزيد</button>
+  </nav>
+</div>
+
+<!-- ================= B ================= -->
+<div class="app concept" id="B">
+  <div class="hero">
+    <div class="ring"><svg width="30" height="30" viewBox="0 0 24 24" style=""><use href="#ic-moon"/></svg></div>
+    <h1>البيان</h1>
+    <p>قرآن · تفسير · أذكار · قصص الصحابة</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>١١٤</b><span>سورة</span></div>
+    <div class="stat"><b>٣٠٧</b><span>حديث</span></div>
+    <div class="stat"><b>١٩</b><span>إذاعة</span></div>
+  </div>
+  <div class="big">
+    <button class="row" onclick="openSheet('sura')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-book"/></svg></div><div><b>افتح المصحف</b><span>٣ تفاسير مع كل آية</span></div><div class="arrow">‹</div></button>
+    <button class="row" onclick="openSheet('hadith')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-mosque"/></svg></div><div><b>حديث اليوم</b><span>١٢٨ حديثًا بالصوت</span></div><div class="arrow">‹</div></button>
+    <button class="row" onclick="alert('القبلة')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-compass"/></svg></div><div><b>القبلة والمواقيت</b><span>اتجاه القبلة وأوقات الصلاة</span></div><div class="arrow">‹</div></button>
+    <button class="row" onclick="alert('الحفظ')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-repeat"/></svg></div><div><b>الحفظ والمراجعة</b><span>ثبّت ما حفظت</span></div><div class="arrow">‹</div></button>
+  </div>
+  <div class="playbar"><svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px;margin-left:6px"><use href="#ic-play"/></svg> إذاعة القرآن من مكة — بث مباشر</div>
+  <nav class="nav">
+    <button class="on"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-home"/></svg></span>الرئيسية</button>
+    <button onclick="openSheet('sura')"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-book"/></svg></span>المصحف</button>
+    <button onclick="openSheet('hadith')"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-mosque"/></svg></span>الأحاديث</button>
+    <button><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-more"/></svg></span>المزيد</button>
+  </nav>
+</div>
+
+<!-- ================= C ================= -->
+<div class="app concept" id="C">
+  <div class="head"><b>البيان</b><span class="live">بث مباشر</span></div>
+  <div class="today">
+    <div class="tag">آية اليوم</div>
+    <div class="ayah">﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</div>
+    <div class="src">سورة طه · الآية ١١٤</div>
+  </div>
+  <div class="feed">
+    <div class="item" onclick="openSheet('hadith')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-mosque"/></svg></div><div><b>إنما الأعمال بالنيات</b><span>صحيح البخاري · ٠:٥٨ صوت</span></div></div>
+    <div class="item" onclick="openSheet('sura')"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-book"/></svg></div><div><b>سورة الكهف</b><span>تفسير السعدي</span></div></div>
+    <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-beads"/></svg></div><div><b>أذكار المساء</b><span>٧ أذكار · ٣ دقائق</span></div></div>
+    <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-scroll"/></svg></div><div><b>قصة سعد بن معاذ</b><span>قصص الصحابة</span></div></div>
+  </div>
+  <div class="dock">
+    <div class="b"><svg width="16" height="16" viewBox="0 0 24 24" style=""><use href="#ic-play"/></svg></div>
+    <div><b>القرآن الكريم من القاهرة</b><span>مباشر الآن</span></div>
+    <div class="wave"><i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i></div>
+  </div>
+  <nav class="nav">
+    <button class="on"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-home"/></svg></span>الرئيسية</button>
+    <button onclick="openSheet('sura')"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-book"/></svg></span>المصحف</button>
+    <button onclick="openSheet('hadith')"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-mosque"/></svg></span>الأحاديث</button>
+    <button><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" style=""><use href="#ic-more"/></svg></span>المزيد</button>
+  </nav>
+</div>
+
+<!-- detail sheet -->
+<div class="sheet" id="sheet">
+  <div class="bar"><b id="sheetTitle">المصحف</b><button onclick="closeSheet()">رجوع</button></div>
+  <div id="sheetBody"></div>
+</div>
+
+<script>
+const suraList = [["الفاتحة","٧ آيات"],["البقرة","٢٨٦ آية"],["الكهف","١١٠ آيات"],["يس","٨٣ آية"],["الرحمن","٧٨ آية"],["الواقعة","٩٦ آية"],["الملك","٣٠ آية"],["النبأ","٤٠ آية"]];
+const hadithList = [["إنما الأعمال بالنيات","البخاري · ١","مسموع"],["الدين النصيحة","مسلم · ٥٥","مسموع"],["من كان يؤمن بالله واليوم الآخر فليقل خيرًا","البخاري · ٦٠١٨","نص"],["الطهور شطر الإيمان","مسلم · ٢٢٣","مسموع"]];
+
+function listHTML(items){
+  const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  return '<ul>' + items.map(([t,m],i)=>`<li><span class="n">${ar(i+1)}</span><span>${t}</span><span class="meta">${m}</span></li>`).join('') + '</ul>';
+}
+function paintResume(){
+  const last = localStorage.getItem('bay_last');
+  const k=document.getElementById('resumeK'), t=document.getElementById('resumeT'),
+        p=document.getElementById('resumeP'), b=document.getElementById('resumeB');
+  if(!k) return;
+  if(last){
+    k.textContent='كمّل من حيث وقفت'; t.textContent=last;
+    p.textContent='آخر ما فتحت · تفسير الميسر'; b.textContent='أكمل القراءة ←';
+  } else {
+    k.textContent='أول مرة تفتح البيان'; t.textContent='ابدأ من سورة الفاتحة';
+    p.textContent='١١٤ سورة · ٣ تفاسير مع كل آية'; b.textContent='ابدأ القراءة ←';
+  }
+}
+paintResume();
+
+function openSheet(kind){
+  const s=document.getElementById('sheet'), t=document.getElementById('sheetTitle'), b=document.getElementById('sheetBody');
+  if(kind==='sura'){
+    t.textContent='المصحف · ١١٤ سورة';
+    b.innerHTML = '<div class="tabs"><span class="on">قراءة</span><span>الميسر</span><span>السعدي</span><span>ابن كثير</span></div>' + listHTML(suraList);
+  } else if(kind==='hadith'){
+    t.textContent='الأحاديث · ٣٠٧';
+    b.innerHTML = '<div class="reader"><div class="h">صحيح البخاري · حديث ١</div><h2>إنما الأعمال بالنيات</h2>'+
+      '<div class="body">عن أمير المؤمنين عمر بن الخطاب رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى».</div>'+
+      '<div style="margin-top:14px;display:flex;gap:8px"><span style="background:#0F5132;color:#fff;border-radius:999px;padding:9px 16px;font-size:12px"><svg width="12" height="12" viewBox="0 0 24 24" style="vertical-align:-2px;margin-left:6px"><use href="#ic-play"/></svg> اسمع الحديث</span><span style="border:1px solid #E7DFCE;border-radius:999px;padding:9px 16px;font-size:12px">حفظ</span></div></div>'+
+      listHTML(hadithList);
+  }
+  if(kind==='sura'){ try{ localStorage.setItem('bay_last','سورة الكهف'); paintResume(); }catch(e){} }
+  s.classList.add('on'); s.scrollTop=0;
+}
+function closeSheet(){document.getElementById('sheet').classList.remove('on')}
+function selectConcept(k){
+  const btn=document.querySelector('.switch button[data-c="'+k+'"]'); if(btn) btn.click();
+}
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.switch button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.concept').forEach(c=>c.classList.remove('on'));
+  document.getElementById(b.dataset.c).classList.add('on');
+  window.scrollTo(0,0);
+});
+const qp=new URLSearchParams(location.search).get('c');
+if(qp){const b=document.querySelector('.switch button[data-c="'+qp+'"]'); if(b) b.click();}
+if(new URLSearchParams(location.search).get('sheet')) openSheet(new URLSearchParams(location.search).get('sheet'));
+</script>
+</body>
+</html>
