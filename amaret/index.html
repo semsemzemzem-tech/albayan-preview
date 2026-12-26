@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عمارة الحمد — تصميم جديد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f4f6f4;--card:#ffffff;--ink:#12211b;--mut:#6b7d75;--dim:#94a49c;
+ --green:#0d6b4f;--green2:#12855f;--greenL:#e6f2ec;
+ --amber:#c98a1b;--amberL:#fdf3df;--red:#c0392b;--redL:#fdeceb;
+ --line:#e2e8e3;--r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+body{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:8px;overflow-x:hidden}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+
+header{background:linear-gradient(160deg,#0d6b4f,#0a5741);color:#fff;padding:16px 16px 22px;border-radius:0 0 26px 26px}
+.hrow{display:flex;align-items:center;justify-content:space-between}
+.hrow h1{font-size:16px;margin:0;font-weight:700}
+.hrow p{margin:2px 0 0;font-size:11.5px;opacity:.75}
+.mbtn{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.hero{margin-top:16px}
+.hero .lbl{font-size:11.5px;opacity:.75}
+.hero .big{font-size:34px;font-weight:700;letter-spacing:-1px;margin-top:2px}
+.hero .big small{font-size:13px;font-weight:500;opacity:.8;margin-inline-start:4px}
+.prog{margin-top:14px;background:rgba(255,255,255,.12);border-radius:12px;height:10px;display:flex;overflow:hidden}
+.prog i{display:block;height:100%}
+.prog .p{background:#7be0b4}
+.prog .a{background:#f2c265}
+.pmeta{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;opacity:.85}
+
+.wrap{padding:0 16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-10px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:0 4px 14px rgba(18,33,27,.05)}
+.st .k{font-size:11px;color:var(--mut)}
+.st .v{font-size:19px;font-weight:700;margin-top:3px}
+.st .v small{font-size:11px;color:var(--mut);font-weight:500}
+.st.warn .v{color:var(--red)}
+
+.actions{display:flex;gap:8px;margin-top:12px}
+.act{flex:1;padding:13px;border-radius:14px;font-size:13px;font-weight:700;text-align:center;border:1px solid var(--line);background:var(--card)}
+.act.p{background:var(--green);color:#fff;border-color:var(--green)}
+
+.secHead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.secHead h2{font-size:14px;margin:0}
+.secHead span{font-size:11.5px;color:var(--dim)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.g{background:var(--green2)} .dot.a{background:var(--amber)} .dot.r{background:var(--red)} .dot.n{background:#c9d3cd}
+.row .info{flex:1;min-width:0}
+.row .info b{display:block;font-size:13.5px;font-weight:600}
+.row .info span{font-size:11px;color:var(--mut)}
+.row .amt{font-size:13.5px;font-weight:700;white-space:nowrap}
+.row .amt.a{color:var(--amber)} .row .amt.r{color:var(--red)} .row .amt.g{color:var(--green2)}
+.mini{padding:7px 12px;border-radius:10px;background:var(--greenL);color:var(--green);font-size:11.5px;font-weight:700;white-space:nowrap}
+.mini.off{background:#f1f4f2;color:var(--dim)}
+
+.tl{position:relative;padding:2px 0}
+.tl .item{display:flex;gap:12px;padding:11px 14px;align-items:center}
+.tl .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:15px}
+.tl .ic.in{background:var(--greenL);color:var(--green)}
+.tl .ic.out{background:var(--redL);color:var(--red)}
+.tl .tx{flex:1}
+.tl .tx b{display:block;font-size:13px;font-weight:600}
+.tl .tx span{font-size:11px;color:var(--mut)}
+.tl .v{font-size:13.5px;font-weight:700}
+.tl .v.in{color:var(--green2)} .tl .v.out{color:var(--red)}
+
+.chips{display:flex;gap:6px;overflow:auto;padding-bottom:4px;scrollbar-width:none;margin-top:2px}
+.chips::-webkit-scrollbar{display:none}
+.ch{flex:none;padding:7px 13px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--mut);font-weight:600}
+.ch.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* report bars */
+.rep{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.rrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rrow:last-child{margin-bottom:0}
+.rrow .m{width:44px;font-size:11.5px;color:var(--mut)}
+.rrow .b{flex:1;height:22px;background:#f0f4f1;border-radius:8px;position:relative;overflow:hidden}
+.rrow .b i{position:absolute;top:0;bottom:0;right:0;border-radius:8px;background:linear-gradient(90deg,#12855f,#0d6b4f)}
+.rrow .b span{position:absolute;top:0;bottom:0;right:8px;display:flex;align-items:center;font-size:11px;color:#fff;font-weight:700}
+.rrow .b i.low{background:linear-gradient(90deg,#d9a83f,#c98a1b)}
+
+nav{position:sticky;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);
+ backdrop-filter:blur(12px);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px;margin-top:18px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--dim);padding:3px 0}
+nav svg{width:21px;height:21px}
+nav button.on{color:var(--green);font-weight:600}
+.hide{display:none}
+.note{font-size:11px;color:var(--dim);text-align:center;margin:14px 0 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div>
+      <h1>عمارة الحمد</h1>
+      <p>صندوق العمارة · ديسمبر ٢٠٢٦</p>
+    </div>
+    <button class="mbtn" aria-label="الشهر">
+      <svg viewBox="0 0 24 24" width="18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.8 6.8 0 009.8 9.8z"/></svg>
+    </button>
+  </div>
+  <div class="hero">
+    <div class="lbl">رصيد الصندوق</div>
+    <div class="big num">٢٠٬٠٠٠ <small>ج.م</small></div>
+    <div class="prog"><i class="p" style="width:33%"></i><i class="a" style="width:67%"></i></div>
+    <div class="pmeta"><span>اتحصّل ٣٠٠ من ٩٠٠ ج.م</span><span class="num">٣٣٪</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="st warn"><div class="k">متأخرات الشهر</div><div class="v num">٦٠٠ <small>ج.م</small></div></div>
+    <div class="st"><div class="k">مصروفات الشهر</div><div class="v num">٠ <small>ج.م</small></div></div>
+  </div>
+
+  <div class="actions">
+    <button class="act p" onclick="collectAll()">تحصيل</button>
+    <button class="act">مصروف</button>
+    <button class="act">فاتورة</button>
+  </div>
+
+  <!-- HOME -->
+  <div id="vHome">
+    <div class="secHead"><h2>محتاج تحصيل</h2><span id="dueCount">٤ وحدات</span></div>
+    <div class="card" id="dueList"></div>
+
+    <div class="secHead"><h2>آخر الحركات</h2><button class="mini off" style="padding:6px 10px">الكل</button></div>
+    <div class="card tl">
+      <div class="item"><div class="ic in">↓</div><div class="tx"><b>بواقي فلوس</b><span>١ نوفمبر · رصيد بداية نوفمبر</span></div><div class="v in num">+٣٥٬٠٠٠</div></div>
+      <div class="item"><div class="ic out">↑</div><div class="tx"><b>عداد حارس</b><span>١ نوفمبر · مصروف</span></div><div class="v out num">−١٥٬٠٠٠</div></div>
+    </div>
+  </div>
+
+  <!-- UNITS -->
+  <div id="vUnits" class="hide">
+    <div class="secHead"><h2>الوحدات</h2><span>٦ وحدات</span></div>
+    <div class="chips">
+      <button class="ch on">الكل (٦)</button><button class="ch">دفع (٠)</button>
+      <button class="ch">جزئي (٠)</button><button class="ch">متأخر (٤)</button><button class="ch">فاضية (٢)</button>
+    </div>
+    <div class="card" id="unitList" style="margin-top:10px"></div>
+    <p class="note">الحالة محسوبة من دفعات الشهر، والمبلغ اللي جنب الاسم هو المتبقي.</p>
+  </div>
+
+  <!-- REPORTS -->
+  <div id="vRep" class="hide">
+    <div class="secHead"><h2>التحصيل آخر ٦ شهور</h2><span>ج.م</span></div>
+    <div class="rep" id="rep"></div>
+    <div class="secHead"><h2>ملخص</h2></div>
+    <div class="card">
+      <div class="row"><div class="info"><b>إجمالي المُحصّل</b><span>من أول السنة</span></div><div class="amt g num">٤٬٣٥٠</div></div>
+      <div class="row"><div class="info"><b>إجمالي المصروفات</b><span>من أول السنة</span></div><div class="amt r num">١٥٬٠٠٠</div></div>
+      <div class="row"><div class="info"><b>نسبة التحصيل</b><span>متوسط الشهور</span></div><div class="amt num">٦٨٪</div></div>
+    </div>
+  </div>
+
+  <p class="note">معاينة تصميم · الأرقام من بيانات العمارة الحالية</p>
+</div>
+
+<nav>
+  <button class="on" data-v="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>الرئيسية</button>
+  <button data-v="units">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>الوحدات</button>
+  <button data-v="rep">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-6"/></svg>التقارير</button>
+  <button>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1A1.6 1.6 0 004.6 20l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 003 14.5H3a2 2 0 110-4h.1A1.6 1.6 0 004 7.6l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009.5 3V3a2 2 0 114 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1.3z"/></svg>إدارة</button>
+</nav>
+
+<script>
+const AR = s => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace(/,/g,'٬').replace(/%/g,'٪');
+
+let units = [
+ {n:1, who:'محمد أشرف', role:'مستأجر', floor:'الدور الأول علوي', due:150, paid:0, state:'late'},
+ {n:2, who:'محمد الخضري', role:'مالك', floor:'', due:0, paid:0, state:'empty'},
+ {n:3, who:'أسامة صموئيل', role:'مالك', floor:'', due:150, paid:0, state:'late'},
+ {n:4, who:'أحمد سرحان', role:'مالك', floor:'', due:0, paid:0, state:'empty'},
+ {n:5, who:'محمد حسين', role:'مالك', floor:'', due:150, paid:0, state:'late'},
+ {n:6, who:'محمد أحمد أمين', role:'مالك', floor:'', due:150, paid:0, state:'late'}
+];
+let balance = 20000;
+
+function status(u){
+  if(u.state==='empty') return {cls:'n', txt:'فاضية — مش مسكونة', amt:'مفيش اشتراك', amtCls:''};
+  if(u.paid >= u.due) return {cls:'g', txt:'دفع الشهر كامل', amt:'مدفوع', amtCls:'g'};
+  if(u.paid > 0) return {cls:'a', txt:'دفع جزء', amt:'متبقي ' + AR(u.due-u.paid), amtCls:'a'};
+  return {cls:'r', txt:'لسه ما دفعش', amt:'متبقي ' + AR(u.due), amtCls:'r'};
+}
+
+function renderUnits(){
+  const due = units.filter(u=>u.state!=='empty' && u.paid < u.due);
+  document.getElementById('dueCount').textContent = AR(due.length) + ' وحدات';
+  document.getElementById('dueList').innerHTML = due.map(u=>{
+    const s = status(u);
+    return `<div class="row">
+      <span class="dot ${s.cls}"></span>
+      <div class="info"><b>شقة ${AR(u.n)} · ${u.who}</b><span>${u.role}${u.floor? ' · '+u.floor : ''}</span></div>
+      <span class="amt ${s.amtCls} num">${s.amt}</span>
+      <button class="mini" onclick="pay(${u.n})">حصّل</button>
+    </div>`;
+  }).join('') || `<div class="row"><div class="info"><b>تمام</b><span>كل الوحدات دفعت الشهر ده</span></div></div>`;
+
+  document.getElementById('unitList').innerHTML = units.map(u=>{
+    const s = status(u);
+    return `<div class="row">
+      <span class="dot ${s.cls}"></span>
+      <div class="info"><b>شقة ${AR(u.n)} · ${u.who}</b><span>${u.role} · ${s.txt}</span></div>
+      <span class="amt ${s.amtCls} num">${s.amt}</span>
+    </div>`;
+  }).join('');
+}
+
+function pay(n){
+  const u = units.find(x=>x.n===n);
+  if(!u || u.paid>=u.due) return;
+  const rest = u.due - u.paid;
+  u.paid = u.due;
+  balance += rest;
+  paintHero();
+  renderUnits();
+}
+
+function collectAll(){
+  units.filter(u=>u.state!=='empty' && u.paid<u.due).forEach(u=>{ balance += u.due-u.paid; u.paid = u.due; });
+  paintHero(); renderUnits();
+}
+
+function paintHero(){
+  const total = units.reduce((a,u)=>a+u.due,0);
+  const paid = units.reduce((a,u)=>a+u.paid,0);
+  const pct = total ? Math.round(paid/total*100) : 0;
+  document.querySelector('.hero .big').innerHTML = AR(balance.toLocaleString('en-US')).replace(/[,]/g,'٬') + ' <small>ج.م</small>';
+  document.querySelector('.prog .p').style.width = pct + '%';
+  document.querySelector('.prog .a').style.width = (100-pct) + '%';
+  document.querySelector('.pmeta').innerHTML = `<span>اتحصّل ${AR(paid)} من ${AR(total)} ج.م</span><span class="num">${AR(pct)}٪</span>`;
+  const late = total - paid;
+  document.querySelector('.st.warn .v').innerHTML = AR(late) + ' <small>ج.م</small>';
+}
+
+const months = [['يوليو',820],['أغسطس',760],['سبتمبر',900],['أكتوبر',640],['نوفمبر',530],['ديسمبر',300]];
+const maxM = 900;
+document.getElementById('rep').innerHTML = months.map(([m,v])=>{
+  const w = Math.max(8, Math.round(v/maxM*100));
+  return `<div class="rrow"><span class="m">${m}</span>
+    <span class="b"><i class="${v<500?'low':''}" style="width:${w}%"></i><span class="num">${AR(v)}</span></span></div>`;
+}).join('');
+
+document.querySelectorAll('nav button[data-v]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const v = b.dataset.v;
+  document.getElementById('vHome').classList.toggle('hide', v!=='home');
+  document.getElementById('vUnits').classList.toggle('hide', v!=='units');
+  document.getElementById('vRep').classList.toggle('hide', v!=='rep');
+  window.scrollTo(0,0);
+}));
+
+renderUnits();
+</script>
+</body>
+</html>
