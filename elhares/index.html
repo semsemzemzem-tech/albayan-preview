@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الحارس — حماية موبايلك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1120; --bg2:#0e1729; --card:#121d33; --card2:#16233c;
+  --ink:#eef3fb; --muted:#93a3bd; --line:#22304a;
+  --amber:#f5a524; --amber2:#ffbe4d; --green:#34d399;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0 auto;max-width:430px;background:
+  radial-gradient(120% 60% at 50% 0%, #16233c 0%, var(--bg) 55%) no-repeat, var(--bg);
+  color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  padding:0 16px 40px;overflow-x:hidden;min-height:100vh}
+.num{font-variant-numeric:tabular-nums}
+/* hero */
+header{padding:28px 0 18px;text-align:center}
+.shield{width:88px;height:88px;margin:0 auto 12px;display:grid;place-items:center;
+  border-radius:26px;background:linear-gradient(180deg,#1d2c48,#141f36);
+  border:1px solid #2a3b5c;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.5px}
+.lead{margin:10px auto 0;max-width:340px;font-size:15.5px;line-height:1.75;color:var(--muted)}
+/* cta */
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  min-height:72px;margin:22px 0 10px;border:0;border-radius:22px;
+  background:linear-gradient(180deg,var(--amber2),var(--amber));color:#20160a;
+  font-family:inherit;font-size:20px;font-weight:700;
+  box-shadow:0 14px 28px rgba(245,165,36,.28)}
+.meta{text-align:center;font-size:13.5px;color:var(--muted)}
+/* note */
+.note{display:flex;gap:10px;align-items:flex-start;background:#1c1a12;border:1px solid #3a3115;
+  border-radius:18px;padding:12px 14px;margin:16px 0 0;font-size:13.5px;line-height:1.7;color:#e7d6ac}
+.note b{color:#ffd27a}
+/* sections */
+section{margin-top:26px}
+h2{font-size:19px;font-weight:700;margin:0 0 12px}
+.feat{display:grid;gap:10px}
+.f{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:14px}
+.f .i{flex:0 0 42px;height:42px;border-radius:14px;background:var(--card2);display:grid;place-items:center}
+.f p{margin:0;font-size:15px;line-height:1.65}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.step .n{flex:0 0 30px;height:30px;border-radius:999px;background:#1e3a2c;color:var(--green);
+  display:grid;place-items:center;font-weight:700;font-size:14px}
+.step p{margin:0;font-size:14.5px;line-height:1.7;color:#dbe4f2}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+details summary{font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details p{font-size:14.5px;line-height:1.75;color:#cbd6e6;margin:10px 0 0}
+footer{margin-top:26px;font-size:13px;line-height:1.8;color:#7c8aa3;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="shield">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 9.5-4-1.9-7-5.2-7-9.5V6z"/>
+      <path d="M9 12.5l2 2 4-4.5" stroke="#f5a524"/>
+    </svg>
+  </div>
+  <h1>الحارس</h1>
+  <p class="lead">لو حد كتب كلمة سر غلط على موبايلك، التطبيق بياخد صورة من الكاميرا الأمامية ويبعت لك الصورة وموقع الموبايل على بريدك.</p>
+</header>
+
+<button class="cta">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20160a" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+  حمّل التطبيق مجانًا
+</button>
+<p class="meta"><span class="num">3.0</span> · تحديث <span class="num">21</span> ديسمبر <span class="num">2026</span> · أندرويد <span class="num">7</span> وأحدث</p>
+
+<div class="note">
+  <span>⚠️</span>
+  <div>لو المتصفح حفظ الملف باسم <b>elhares.zip</b>، غيّر الاسم لـ <b>elhares.apk</b> قبل التثبيت.</div>
+</div>
+
+<section>
+  <h2>إيه اللي بيعمله</h2>
+  <div class="feat">
+    <div class="f"><span class="i">📸</span><p>صورة من الكاميرا الأمامية لحظة محاولة الفتح الخاطئة</p></div>
+    <div class="f"><span class="i">📍</span><p>موقع الموبايل مع لينك على الخريطة</p></div>
+    <div class="f"><span class="i">✉️</span><p>إيميل على بريدك انت بس، من غير ما يبان اسمك</p></div>
+    <div class="f"><span class="i">📶</span><p>لو النت مقطوع، الإنذار بيتحفظ ويتبعت أول ما يرجع</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>خطوات التثبيت</h2>
+  <div class="steps">
+    <div class="step"><span class="n num">1</span><p>اضغط حمّل التطبيق مجانًا، وبعدين افتح الملف من الإشعارات أو من مجلد التنزيلات.</p></div>
+    <div class="step"><span class="n num">2</span><p>لو ظهر تحذير Play Protect اضغط المزيد من التفاصيل ثم تثبيت على أي حال.</p></div>
+    <div class="step"><span class="n num">3</span><p>اسمح بتثبيت التطبيقات من المصدر ده لو اتطلب منك.</p></div>
+    <div class="step"><span class="n num">4</span><p>افتح الحارس وكمّل الخطوات: مدير الجهاز، الكاميرا، الموقع، الإشعارات، استثناء البطارية.</p></div>
+    <div class="step"><span class="n num">5</span><p>اكتب بريدك واضغط احفظ البريد، وبعدين ابعت تجربة وتأكد إن الإيميل وصل.</p></div>
+  </div>
+</section>
+
+<section>
+  <details>
+    <summary>إزاي تشيله</summary>
+    <p>افتح التطبيق واضغط إيقاف الحماية وإلغاء التثبيت (ده بيلغي مدير الجهاز). بعدها أكّد إلغاء التثبيت من الرسالة اللي هتظهر.</p>
+    <p>لو مش لاقي التطبيق: الإعدادات ← الأمان ← تطبيقات إدارة الجهاز ← الحارس ← إلغاء التفعيل، وبعدين شيل التطبيق من الإعدادات ← التطبيقات.</p>
+  </details>
+</section>
+
+<footer>
+  الحارس مايستخدمش خدمة الوصول (Accessibility) ولا بيقفل أي تطبيق تاني، وبياخد صورة وموقع بس وقت محاولة فتح خاطئة. التطبيق مجاني بالكامل ومفيش أي اشتراك.
+</footer>
+</body>
+</html>
